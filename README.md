@@ -15,3 +15,21 @@ It prints your message inside a speech bubble and then displays an ASCII art bir
 ### Basic
 ```bash
 birdsay "hello!"
+```
+
+### No input, random chirp
+```bash
+birdsay
+```
+
+### With color
+```bash
+birdsay -c "hello!"
+birdsay --color "hello!"
+```
+
+### Random chirp with color
+```bash
+birdsay -c
+birdsay --color
+```
