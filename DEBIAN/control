@@ -1,0 +1,8 @@
+Package: birdsay
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Lucas Santos <lucas.dev.ssantos@gmail.com>
+Depends: bash
+Description: A cowsay-like tool but with a funky little bird.

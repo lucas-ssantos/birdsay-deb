@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+
+# birdsay - tiny cowsay-like with a bird
+
+# detect color flag
+color_enabled=false
+if [[ "$1" == "-c" || "$1" == "--color" ]]; then
+    color_enabled=true
+    shift
+fi
+
+# grab input
+if [ -t 0 ]; then
+    input="$*"
+else
+    input="$(cat -)"
+fi
+
+# trim
+clean_input="$(echo "$input" | sed 's/^[ \t]*//; s/[ \t]*$//')"
+
+# random chirp
+if [ -z "$clean_input" ] || [ "$clean_input" = '""' ] || [ "$clean_input" = "''" ]; then
+    phrases=("pru pru!" "♪¸ ♬✧.•♫ ✧♪¸" "brrt brrt!" "hey, look at me!" "flap flap~")
+    clean_input="${phrases[$RANDOM % ${#phrases[@]}]}"
+fi
+
+# bubble
+width=40
+bubble=$(echo "$clean_input" | fold -s -w $width | sed 's/^/ /; s/$/ /')
+
+top=$(printf ' %s\n' "$(printf '%*s' $(($(echo "$bubble" | wc -L))) '' | tr ' ' '_')")
+echo "$top"
+echo "$bubble" | while IFS= read -r line; do printf "|%s|\n" "$line"; done
+echo " $(printf '%*s' $(($(echo "$bubble" | wc -L))) '' | tr ' ' '-')"
+
+# colors
+YELLOW="\033[33m"
+RED="\033[31m"
+RESET="\033[0m"
+
+# function that paints dots red, rest yellow
+paint_line() {
+    local line="$1"
+    if $color_enabled; then
+        local out=""
+        local c
+        for ((i=0; i<${#line}; i++)); do
+            c="${line:$i:1}"
+            if [[ "$c" == "." ]]; then
+                out+="${RED}.${YELLOW}"
+            else
+                out+="$c"
+            fi
+        done
+        echo -e "${YELLOW}${out}${RESET}"
+    else
+        echo "$line"
+    fi
+}
+
+# THE BIRD — each line processed separately
+paint_line '       \\         ,'
+paint_line '        \\    .--´´,'
+paint_line '            < *. _|_'
+paint_line '             |  |   \\ _,'
+paint_line '              \\__\\___\\/'
+paint_line '                _| _|` '
