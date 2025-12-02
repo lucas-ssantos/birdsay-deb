@@ -7,7 +7,6 @@ It prints your message inside a speech bubble and then displays an ASCII art bir
 - Cute ASCII bird (with its own attitude)
 - Random chirp phrases when no message is provided
 - Optional color mode (`-c` / `--color`)
-- Color mode paints the bird yellow and highlights dots (`.`) in red
 - Works with both arguments and piped input
 
 ## Usage
