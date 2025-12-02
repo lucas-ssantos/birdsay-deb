@@ -60,9 +60,9 @@ paint_line() {
 }
 
 # THE BIRD — each line processed separately
-paint_line '       \\         ,'
-paint_line '        \\    .--´´,'
-paint_line '            < *. _|_'
-paint_line '             |  |   \\ _,'
-paint_line '              \\__\\___\\/'
-paint_line '                _| _|` '
+paint_line '       \\        ,'
+paint_line '        \\   .--´´,'
+paint_line '           < *. _|_'
+paint_line '            |  |   \ _,'
+paint_line '             \__\___\/'
+paint_line '              _| _|  ` '
